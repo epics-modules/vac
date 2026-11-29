@@ -1,0 +1,5 @@
+pattern {SYS    F1_OFFSET   F4_OFFSET_P F4_OFFSET_C F4_OFFSET_V}
+        {IPC-1  0           0x18        0x8        0x0}
+        {IPC-2  1           0x1a        0xa        0x1}
+        {IPC-3  2           0x1c        0xc        0x2}
+        {IPC-4  3           0x1e        0xe        0x3}
