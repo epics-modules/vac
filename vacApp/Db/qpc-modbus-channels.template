@@ -1,0 +1,59 @@
+# 
+# Modbus support for Gamma QPC Digitel Controllers.
+#
+# This database reads all pumps readings with proper 
+# offsets from the modbus register map.
+# 
+# The work is based on the original modbus database at
+# vac/vacApp/Db/QPCmodbus.db and improved to read all pumps.
+# 
+# Author: Abdalla Al-Dalleh <abdalla.ahmad@sesame.org.jo>
+#
+record(bi, "$(SYS):isEnabled")
+{
+	field(DTYP, "asynUInt32Digital")
+	field(INP,  "@asynMask(F1 $(F1_OFFSET) 0x1)")
+	field(PINI, "YES")
+	field(SCAN, "1 second")
+	field(ZNAM, "OFF")
+	field(ONAM, "ON")
+}
+
+record(bo, "$(SYS):enable")
+{
+    field(DESC, "Enable ion pump HV")
+    field(DTYP, "asynUInt32Digital")
+    field(OUT,  "@asynMask(F5 $(F1_OFFSET) 0x1)")
+	field(ZNAM, "OFF")
+	field(ONAM, "ON")
+}
+
+record(ai, "$(SYS):getPressure")
+{
+	field(DTYP, "asynFloat64")
+	field(INP,  "@asyn(F4 $(F4_OFFSET_P))FLOAT32_BE")
+	field(SCAN, "1 second")
+	field(PINI, "YES")
+	field(EGU,  "mbar")
+    field(PREC, "3")
+}
+
+record(ai, "$(SYS):getCurrent")
+{
+	field(DTYP, "asynFloat64")
+	field(INP,  "@asyn(F4 $(F4_OFFSET_C))FLOAT32_BE")
+	field(SCAN, "1 second")
+	field(PINI, "YES")
+	field(EGU,  "A")
+    field(PREC, "3")
+}
+
+record(longin, "$(SYS):getVoltage")
+{
+	field(DTYP, "asynInt32")
+	field(INP,  "@asyn(F4 $(F4_OFFSET_V))UINT16")
+	field(SCAN, "1 second")
+	field(PINI, "YES")
+	field(EGU,  "V")
+}
+
