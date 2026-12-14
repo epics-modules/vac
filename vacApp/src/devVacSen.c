@@ -51,6 +51,7 @@ Revision - 3/22/2016
 #include <recSup.h>
 #include <devSup.h>
 #include <epicsString.h>
+#include <epicsThread.h>
 #include <asynDriver.h>
 #include <asynEpicsUtils.h>
 #include <asynOctet.h>
@@ -63,6 +64,7 @@ Revision - 3/22/2016
 #define vacSen_SIZE 15
 #define vacSen_READ_SIZE 55
 #define vacSen_TIMEOUT 3.0
+#define vacSen_GP307_CMD_DELAY 0.010  /* seconds between GP307 commands (issue #7) */
 
 /* from vsRecord.c*/
 #define IG1_FIELD   0x0001
@@ -820,6 +822,12 @@ static void devVacSenCallback(asynUser *pasynUser)
             int spChan = (i-4)*2 + pPvt->spt;  /* 1-based channel */
             if (!(pPvt->spExist & (1 << (spChan - 1)))) continue;
         }
+
+        /* The GP307 can drop a command that arrives too soon after its
+         * previous reply, causing intermittent read timeouts (issue #7).
+         * Pace the commands by sleeping before each one after the first. */
+        if (pPvt->devType == vsTYPE_GP307 && i > 0)
+            epicsThreadSleep(vacSen_GP307_CMD_DELAY);
 
         strcpy(pPvt->sendBuf, pPvt->cmdPrefix);
         strcat(pPvt->sendBuf, readCmdString[i + pPvt->devType * 10]);

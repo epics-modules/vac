@@ -13,6 +13,10 @@ nav_order: 2
 - TOC
 {:toc}
 
+## Release 1-9-3 (unreleased)
+
+- **GP307 read errors** -- Added a short inter-command delay for the GP307 to prevent intermittent read timeouts caused by sending commands too quickly (issue #7).
+
 ## Release 1-9-2 (June 5, 2023)
 
 - **Documentation** -- Converted to GitHub Pages.
